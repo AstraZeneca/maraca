@@ -1561,6 +1561,21 @@ test_that("plotHCE", {
   plot(hce_dat)
   expect_file_exists(output)
 
+  hce_dat_nonint <- hce::simHCE(n = 2500, TTE_A = rates_a,
+                                TTE_P = rates_p, CM_A = -3,
+                                CM_P = -6, CSD_A = 16,
+                                CSD_P = 15, fixedfy = 3.15,
+                                yeardays = 1, seed = 31337)
+  output <- artifacts_path("plotHCE-nonIntegerPADY.pdf")
+  expect_file_not_exists(output)
+  set_pdf_output(output)
+  p <- plot(hce_dat_nonint)
+  expect_s3_class(p, "maracaPlot")
+  expect_file_exists(output)
+
+  hce_dat_nonint$PADY <- "3.15"
+  expect_error(plot(hce_dat_nonint), regexp = "Must be of type 'numeric'")
+
 })
 
 test_that("mosaicPlot", {

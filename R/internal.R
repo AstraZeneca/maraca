@@ -511,7 +511,7 @@
 
   if (is.null(fixed_followup_days)) {
     checkmate::assertNames(names(x), must.include = "PADY")
-    checkmate::assert_integerish(x$PADY)
+    checkmate::assert_numeric(x$PADY)
 
     fixed_followup_days <- unname(sapply(step_outcomes, function(tte) {
       x[x$GROUP == tte, "PADY"][[1]]
